@@ -301,11 +301,11 @@ if __name__ == "__main__":
 
     img_resolution = 256
     area_ratio = 0.5
-    noise_dimension = 128 # varying this as an experiment
+    noise_dimension = 0 # varying this as an experiment
     base_feature_channels = 64
     learning_rate = 2e-4
     reconstruction_weight = 20.0
-    disc_steps_per_gen_step = 1
+    disc_steps_per_gen_step = 1 # varying this as an experiment 2
     total_epochs = 75
     batch_size = 32
     random_images = True
@@ -336,13 +336,13 @@ if __name__ == "__main__":
 
     os.makedirs(samples_path, exist_ok=True)
     if random_images:
-        fixed_showcase_indices = [0, 10, 25, 40, 55, 70]
-        valid_showcase_indices = [ index for index in fixed_showcase_indices if index < len(test_dataset)]
-        showcase_images = torch.stack([test_dataset[index][0] for index in valid_showcase_indices], dim=0)
-    else:
         num_showcase = min(6, len(test_dataset))
         random_indices = torch.randperm(len(test_dataset))[:num_showcase].tolist()
         showcase_images = torch.stack([test_dataset[idx][0] for idx in random_indices], dim=0)
+    else:
+        fixed_showcase_indices = [0, 10, 25, 40, 55, 70]
+        valid_showcase_indices = [ index for index in fixed_showcase_indices if index < len(test_dataset)]
+        showcase_images = torch.stack([test_dataset[index][0] for index in valid_showcase_indices], dim=0)
 
     print("Choose mode:")
     print("  Y - Train from scratch")
@@ -460,7 +460,7 @@ if __name__ == "__main__":
             generator=noise_rng,
             device=device,
         )
-        # for _ in range(3)
+        for _ in range(3)
     ]
 
     final_grid_path = os.path.join(samples_path, "final_showcase.png")
