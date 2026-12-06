@@ -2,7 +2,7 @@
 
 A PyTorch implementation of a Conditional Generative Adversarial Network (cGAN) designed to outpaint (extend) missing outer borders of landscape images from a preserved central crop.
 
-<img width="2734" height="1314" alt="image" src="https://github.com/user-attachments/assets/f474796c-ca87-4788-9c24-7fb5c88f4572" />
+<img width="2728" height="1305" alt="image" src="https://github.com/user-attachments/assets/54d23130-8c18-4c3e-9973-8db25e334af7" />
 
 ## Overview
 
